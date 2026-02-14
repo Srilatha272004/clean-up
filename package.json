@@ -1,0 +1,21 @@
+{
+  "name": "cleanup-app",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A privacy-focused, offline-capable web application to clean up your photo gallery.",
+  "main": "sw.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@capacitor-community/media": "^6.0.0",
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/cli": "^6.2.1",
+    "@capacitor/core": "^6.2.1",
+    "vite": "^5.4.21"
+  }
+}

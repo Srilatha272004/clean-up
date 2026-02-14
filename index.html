@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cleanup App</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Mobile Safe Area for PWA */
+        body {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Service Worker Registered'))
+                .catch(err => console.error('SW Fail:', err));
+        }
+    </script>
+    <div id="mobile-container">
+        <!-- Screen 1: Landing -->
+        <div id="screen-landing" class="screen active">
+            <div class="logo-area">
+                <i class="fa-solid fa-broom logo-icon"></i>
+                <h1>Cleanup</h1>
+                <p>Declutter your gallery, manually.</p>
+            </div>
+            <button id="btn-start" class="btn-primary">
+                <i class="fa-regular fa-folder-open"></i> Start Cleaning
+            </button>
+            <p class="sc-note">Select a folder to begin scanning.</p>
+        </div>
+
+        <!-- Screen 2: Swiping -->
+        <div id="screen-swipe" class="screen">
+            <header class="app-header">
+                <button id="btn-back" class="icon-btn"><i class="fa-solid fa-arrow-left"></i></button>
+                <div class="progress-container">
+                    <span id="progress-text">0 / 0</span>
+                    <div class="progress-bar">
+                        <div id="progress-fill"></div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="card-stack">
+                <!-- Cards will be injected here via JS -->
+                <div class="empty-state">
+                    <p>No photos found in this folder.</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-reject" class="control-btn reject"><i class="fa-solid fa-trash"></i></button>
+                <button id="btn-keep" class="control-btn keep"><i class="fa-solid fa-heart"></i></button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Summary -->
+        <div id="screen-summary" class="screen">
+            <div class="summary-content">
+                <div class="summary-icon"><i class="fa-solid fa-check-circle"></i></div>
+                <h2>All Done!</h2>
+                <div class="stats-box">
+                    <div class="stat-item">
+                        <span class="stat-val" id="count-total">0</span>
+                        <span class="stat-label">Reviewed</span>
+                    </div>
+                    <div class="stat-item delete">
+                        <span class="stat-val" id="count-delete">0</span>
+                        <span class="stat-label">To Delete</span>
+                    </div>
+                </div>
+                <p>Ready to remove the selected items?</p>
+            </div>
+            <button id="btn-clean" class="btn-danger">
+                Delete <span id="delete-count-btn">0</span> Items
+            </button>
+            <button id="btn-restart" class="btn-secondary">Start Over</button>
+
+            <!-- Premium Modal -->
+            <div id="modal-premium" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2><i class="fa-solid fa-crown"></i> Unlock Cleanup</h2>
+                        <button id="btn-close-modal" class="icon-btn"><i class="fa-solid fa-times"></i></button>
+                    </div>
+                    <p>Cleaning <strong><span id="modal-count">0</span> photos</strong> requires the Pro version.</p>
+                    <div class="price-tag">$3.00 <span class="small">/ month</span></div>
+
+                    <!-- Simulating External Link -->
+                    <a href="https://gumroad.com/l/demo" target="_blank" class="btn-primary full-width">
+                        Subscribe & Get Key
+                    </a>
+
+                    <div class="input-group">
+                        <input type="text" id="input-license" placeholder="Enter License Key">
+                        <button id="btn-unlock" class="btn-secondary">Unlock</button>
+                    </div>
+                    <p id="msg-error" class="error-text hidden">Invalid Key</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

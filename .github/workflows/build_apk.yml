@@ -29,10 +29,8 @@ jobs:
       - name: Build Web Assets
         run: npm run build
         
-      - name: Add Android & Sync
-        run: |
-          npx cap add android
-          npx cap sync
+      - name: Sync Android
+        run: npx cap sync
           
       - name: Build Debug APK
         run: cd android && ./gradlew assembleDebug

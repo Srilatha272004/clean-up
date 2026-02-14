@@ -22,6 +22,9 @@ export async function selectDirectory() {
     // 1. Native Mobile App (Android/iOS)
     if (Capacitor.isNativePlatform()) {
         try {
+            // Explicitly trigger permission prompt by requesting albums first
+            await Media.getAlbums();
+
             // Fetch photos from Gallery
             const result = await Media.getMedias({
                 quantity: 100, // Fetch last 100 photos

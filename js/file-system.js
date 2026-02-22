@@ -49,7 +49,7 @@ export async function selectDirectory() {
 
         } catch (err) {
             console.error("Native Gallery Error:", err);
-            alert("Could not access Gallery. Please grant permission.");
+            alert("Could not access Gallery. Reason: " + (err.message || JSON.stringify(err)));
             return [];
         }
     }
